@@ -3,24 +3,34 @@
 	"name": "@absolutejs/health",
 	"releases": [
 		{
-			"version": "0.5.0",
-			"date": "2026-10-23",
+			"changes": [
+				{
+					"kind": "changed",
+					"summary": "License: production use depends on good standing under any commercial agreement with the Licensor, and the license gains a termination clause with a 30-day cure period"
+				}
+			],
+			"date": "2026-12-09",
+			"version": "0.5.1"
+		},
+		{
 			"changes": [
 				{
 					"kind": "breaking",
+					"migration": {
+						"instruction": "Upgrade Elysia to 2.0.0-rc.0 or later and mount await healthPlugin({ checker }) directly with app.use. Remove makeElysia; tests should use Elysia.handle with a controlled checker.",
+						"manual": true
+					},
 					"summary": "Return a concrete typed Elysia 2 RC plugin instead of ElysiaLike. Remove the fake app injection hook and test real HTTP composition; retain standard health responses and lazy Elysia loading.",
 					"symbols": [
 						"healthPlugin",
 						"HealthPluginOptions",
 						"HealthStatus",
 						"HealthKind"
-					],
-					"migration": {
-						"manual": true,
-						"instruction": "Upgrade Elysia to 2.0.0-rc.0 or later and mount await healthPlugin({ checker }) directly with app.use. Remove makeElysia; tests should use Elysia.handle with a controlled checker."
-					}
+					]
 				}
-			]
+			],
+			"date": "2026-10-23",
+			"version": "0.5.0"
 		}
 	]
 }
