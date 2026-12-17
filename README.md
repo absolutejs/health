@@ -98,6 +98,48 @@ failing dependency fails the whole envelope — same as Kubernetes
 - **Roll your own** — any `{ name, check: () => CheckResult |
   Promise<CheckResult> }` works.
 
+- **`thresholdCheck(name, () => number, { warn, fail, direction?, unit? })`**
+  — grade a number (queue depth, error count, free disk) against
+  limits, with the value in `observed` and a readable message.
+- **`freshnessCheck(name, () => ({ lastSuccessAt, expected }), { warnAfterMs, failAfterMs? })`**
+  — grade the age of the last success, but only while work is
+  waiting. An idle system is healthy; a stalled one is not.
+- **`withStartupGrace(check, { graceMs })`** — a fresh process that
+  cannot know yet reports `pass` with a "starting" message (and
+  `observed.wouldBe`) instead of `warn`/`fail`. A check that throws or
+  times out still fails.
+
+## Describing checks for status pages
+
+A check can say what it is and what a failure means, so a status page
+imports it instead of anyone writing the rule by hand:
+
+```ts
+{
+  name: 'sync_feed',
+  kind: 'readiness',
+  check: () => …,
+  describe: {
+    title: 'Live updates',
+    impact: 'degraded',        // or 'partial_outage' | 'major_outage'
+    audience: 'public',        // default 'team'
+    group: 'App',
+    source: '@absolutejs/sync',
+  },
+}
+```
+
+`checker.describe()` lists every check with its description, without
+running any, and `healthPlugin` serves it at `GET /readyz/describe`
+(`describePath` moves it; `describe: false` removes it). Undescribed
+checks are listed under their name for the team. Name package checks
+`<package>_<aspect>` in snake case so a monitor reads
+`$.checks.sync_feed.status`.
+
+AbsoluteJS packages ship their own described checks under
+`@absolutejs/<package>/health`; see
+[docs/package-health-plan.md](docs/package-health-plan.md).
+
 ## Kind filtering
 
 ```ts
