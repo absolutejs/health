@@ -38,7 +38,39 @@ export type CheckResult = {
 	observed?: Record<string, unknown>;
 };
 
+/** What a failure means for the people using the app. */
+export type HealthImpact = 'degraded' | 'partial_outage' | 'major_outage';
+
+/** Who should hear about a failure: anyone (a public status page) or the
+ *  team running the app. */
+export type HealthAudience = 'public' | 'team';
+
+/**
+ * What a check is, for people and status pages: never a result. A
+ * package describes its own checks so an app's status page can import
+ * them instead of writing them by hand.
+ */
+export type HealthDescription = {
+	/** What people know it as: "Live updates", not "sync_feed". */
+	title: string;
+	/** What a failure of this check means for users. */
+	impact: HealthImpact;
+	/** Default `'team'`: only checks a visitor would notice are public. */
+	audience?: HealthAudience;
+	/** A suggested heading on a status page. */
+	group?: string;
+	/** The package that contributed it, e.g. `'@absolutejs/sync'`. */
+	source?: string;
+	/** What a failure means, in one sentence. */
+	summary?: string;
+};
+
 export type HealthCheckDefinition = {
+	/**
+	 * Snake case, `<package>_<aspect>` for package checks (`sync_feed`),
+	 * so a monitor can read `$.checks.sync_feed.status` without bracket
+	 * paths.
+	 */
 	name: string;
 	/** Default `'both'` — runs under both `/healthz` and `/readyz`. */
 	kind?: HealthKind;
@@ -46,6 +78,20 @@ export type HealthCheckDefinition = {
 	timeoutMs?: number;
 	/** The actual probe. May be sync or async. Throwing → status `'fail'`. */
 	check: () => CheckResult | Promise<CheckResult>;
+	/** What it is and what a failure means; see `HealthDescription`. */
+	describe?: HealthDescription;
+};
+
+/** One entry of `checker.describe()`: a check without its probe. */
+export type HealthCheckDescription = HealthDescription & {
+	name: string;
+	kind: HealthKind;
+	timeoutMs: number;
+};
+
+/** The body of `GET /readyz/describe`. */
+export type HealthDescriptionList = {
+	checks: HealthCheckDescription[];
 };
 
 export type HealthEnvelope = {
@@ -77,6 +123,12 @@ export type HealthChecker = {
 	 * `fail` > `warn` > `pass`.
 	 */
 	run: (kind?: HealthKind) => Promise<HealthEnvelope>;
+	/**
+	 * Every registered check that carries a description, without running
+	 * anything. Undescribed checks are listed with their name as title
+	 * and `'team'` audience, so nothing is hidden from the team.
+	 */
+	describe: () => HealthDescriptionList;
 };
 
 // =============================================================================
@@ -155,6 +207,17 @@ export const createHealthChecker = (
 	for (const check of options.checks ?? []) checks.set(check.name, check);
 
 	return {
+		describe: () => ({
+			checks: [...checks.values()].map((check) => ({
+				audience: 'team',
+				impact: 'major_outage',
+				title: check.name,
+				...check.describe,
+				kind: check.kind ?? 'both',
+				name: check.name,
+				timeoutMs: check.timeoutMs ?? defaultTimeout
+			}))
+		}),
 		names: () => [...checks.keys()],
 		register: (check) => {
 			checks.set(check.name, check);
@@ -243,6 +306,7 @@ export const httpCheck = (
 	const checkOpts: Omit<HealthCheckDefinition, 'name' | 'check'> = {};
 	if (options.kind !== undefined) checkOpts.kind = options.kind;
 	if (options.timeoutMs !== undefined) checkOpts.timeoutMs = options.timeoutMs;
+	if (options.describe !== undefined) checkOpts.describe = options.describe;
 	return {
 		check: async () => {
 			const response = await f(url);
@@ -263,6 +327,143 @@ export const httpCheck = (
 	};
 };
 
+/**
+ * A check that cannot know yet in a fresh process (no traffic, no
+ * first event) reports `pass` with a "starting" message for `graceMs`
+ * after `startedAt`, instead of `warn` or `fail`. A check that throws or
+ * times out still fails: being new does not excuse being broken.
+ */
+export const withStartupGrace = (
+	definition: HealthCheckDefinition,
+	options: { graceMs: number; startedAt?: number; now?: () => number }
+): HealthCheckDefinition => {
+	const now = options.now ?? Date.now;
+	const startedAt = options.startedAt ?? now();
+
+	return {
+		...definition,
+		check: async () => {
+			const result = await definition.check();
+			const age = now() - startedAt;
+			if (result.status === 'pass' || age >= options.graceMs) return result;
+
+			return {
+				message: `starting (${Math.round(age / 1000)}s of ${Math.round(options.graceMs / 1000)}s grace): ${result.message ?? result.status}`,
+				observed: {
+					...result.observed,
+					graceRemainingMs: options.graceMs - age,
+					wouldBe: result.status
+				},
+				status: 'pass'
+			};
+		}
+	};
+};
+
+export type ThresholdOptions = {
+	/** At or above: `warn`. */
+	warn?: number;
+	/** At or above: `fail`. */
+	fail?: number;
+	/** `'below'` grades low values instead (free disk, remaining quota). */
+	direction?: 'above' | 'below';
+	/** Shown in the message: "12 jobs waiting". */
+	unit?: string;
+};
+
+/**
+ * Grade a number against warn/fail limits, with the number in
+ * `observed.value` and a readable message.
+ */
+export const thresholdCheck = (
+	name: string,
+	read: () => number | Promise<number>,
+	limits: ThresholdOptions,
+	options: Omit<HealthCheckDefinition, 'name' | 'check'> = {}
+): HealthCheckDefinition => ({
+	check: async () => {
+		const value = await read();
+		const below = limits.direction === 'below';
+		const crossed = (limit: number | undefined) =>
+			limit !== undefined && (below ? value <= limit : value >= limit);
+		const status: HealthStatus = crossed(limits.fail)
+			? 'fail'
+			: crossed(limits.warn)
+				? 'warn'
+				: 'pass';
+		const unit = limits.unit === undefined ? '' : ` ${limits.unit}`;
+		const limit = status === 'fail' ? limits.fail : limits.warn;
+
+		return {
+			message:
+				status === 'pass'
+					? `${value}${unit}`
+					: `${value}${unit}, ${below ? 'at or below' : 'at or above'} the ${status} limit of ${limit}`,
+			observed: { fail: limits.fail, value, warn: limits.warn },
+			status
+		};
+	},
+	name,
+	...options
+});
+
+export type FreshnessReading = {
+	/** When it last succeeded; `null` if never. */
+	lastSuccessAt: number | null;
+	/** Whether work was expected since then (pending items, subscribers
+	 *  waiting, writes made). Without it, quiet is healthy. */
+	expected: boolean;
+};
+
+/**
+ * Grade the age of the last success, but only when work was expected:
+ * an idle system is healthy, a stalled one is not.
+ */
+export const freshnessCheck = (
+	name: string,
+	read: () => FreshnessReading | Promise<FreshnessReading>,
+	limits: { warnAfterMs: number; failAfterMs?: number },
+	options: Omit<HealthCheckDefinition, 'name' | 'check'> & {
+		now?: () => number;
+	} = {}
+): HealthCheckDefinition => {
+	const { now = Date.now, ...rest } = options;
+
+	return {
+		check: async () => {
+			const reading = await read();
+			const age =
+				reading.lastSuccessAt === null ? null : now() - reading.lastSuccessAt;
+			const observed = {
+				ageMs: age,
+				expected: reading.expected,
+				lastSuccessAt: reading.lastSuccessAt
+			};
+			if (!reading.expected)
+				return { message: 'idle', observed, status: 'pass' };
+			const overdue = (limit: number | undefined) =>
+				limit !== undefined && (age === null || age >= limit);
+			const status: HealthStatus = overdue(limits.failAfterMs)
+				? 'fail'
+				: overdue(limits.warnAfterMs)
+					? 'warn'
+					: 'pass';
+			const since =
+				age === null
+					? 'never succeeded'
+					: `last succeeded ${Math.round(age / 1000)}s ago`;
+
+			return {
+				message: status === 'pass' ? since : `work is waiting and it ${since}`,
+				observed,
+				status
+			};
+		},
+		name,
+		...rest
+	};
+};
+
 // =============================================================================
 // Elysia plugin
 // =============================================================================
@@ -276,6 +477,10 @@ export type HealthPluginOptions<
 	livenessPath?: LivenessPath;
 	/** Readiness endpoint path. Default `/readyz`. */
 	readinessPath?: ReadinessPath;
+	/** Where `checker.describe()` is served. Default `/readyz/describe`. */
+	describePath?: string;
+	/** Default `true`. The list holds names and descriptions, never results. */
+	describe?: boolean;
 };
 
 const statusCode = (status: HealthStatus): number =>
@@ -299,7 +504,16 @@ export const healthPlugin = async <
 			status: statusCode(envelope.status)
 		});
 	};
-	return new Elysia({ name: '@absolutejs/health' })
+	const app = new Elysia({ name: '@absolutejs/health' })
 		.get(options.livenessPath ?? '/healthz', handler('liveness'))
 		.get(options.readinessPath ?? '/readyz', handler('readiness'));
+	if (options.describe === false) return app;
+
+	return app.get(
+		options.describePath ?? `${options.readinessPath ?? '/readyz'}/describe`,
+		(): Response =>
+			Response.json(options.checker.describe(), {
+				headers: { 'cache-control': 'no-store' }
+			})
+	);
 };
