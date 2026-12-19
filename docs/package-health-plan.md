@@ -132,8 +132,8 @@ never edited.
 | `@absolutejs/sync`                        | `sync`                        | done — 4.3.0   |
 | `@absolutejs/queue`                       | `queue`                       | done — 0.11.1  |
 | `@absolutejs/auth`                        | `auth`                        | done — 0.114.0 |
-| `@absolutejs/ai`                          | `ai`                          | in progress    |
-| `@absolutejs/voice`                       | `voice`                       | todo           |
+| `@absolutejs/ai`                          | `ai`                          | done — 0.12.0  |
+| `@absolutejs/voice`                       | `voice`                       | in progress    |
 | `@absolutejs/email`                       | `email`                       | todo           |
 | `@absolutejs/mcp`                         | `mcp`                         | todo           |
 | `@absolutejs/rate-limit`                  | `rate-limit`                  | todo           |
