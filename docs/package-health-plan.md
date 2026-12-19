@@ -138,10 +138,10 @@ never edited.
 | `@absolutejs/mcp`                         | `mcp`                         | done — 0.36.0          |
 | `@absolutejs/rate-limit`                  | `rate-limit`                  | done — 0.9.0           |
 | `@absolutejs/blob`                        | `blob`                        | done — 0.9.0           |
-| `@absolutejs/rag`                         | `rag`                         | todo                   |
-| `@absolutejs/media`                       | `media`                       | todo                   |
-| `@absolutejs/meeting`                     | `meeting`                     | todo                   |
-| `@absolutejs/dispatch`                    | `dispatch`                    | todo                   |
+| `@absolutejs/rag`                         | `rag`                         | done — 0.29.0          |
+| `@absolutejs/media`                       | `media`                       | done — 0.0.1-beta.28   |
+| `@absolutejs/meeting`                     | `meeting`                     | done — 0.0.1-beta.17   |
+| `@absolutejs/dispatch`                    | `dispatch`                    | done — 0.10.1          |
 | `@absolutejs/billing`                     | `billing`                     | todo                   |
 | `@absolutejs/metering`                    | `metering`                    | todo                   |
 | `@absolutejs/errors`                      | `errors`                      | todo                   |
