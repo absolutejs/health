@@ -133,10 +133,10 @@ never edited.
 | `@absolutejs/queue`                       | `queue`                       | done — 0.11.1          |
 | `@absolutejs/auth`                        | `auth`                        | done — 0.114.0         |
 | `@absolutejs/ai`                          | `ai`                          | done — 0.12.0          |
-| `@absolutejs/voice`                       | `voice`                       | done — 0.0.22-beta.692 |
-| `@absolutejs/email`                       | `email`                       | in progress            |
-| `@absolutejs/mcp`                         | `mcp`                         | todo                   |
-| `@absolutejs/rate-limit`                  | `rate-limit`                  | todo                   |
+| `@absolutejs/voice`                       | `voice`                       | done — 0.0.22-beta.693 |
+| `@absolutejs/email`                       | `email`                       | done — 0.13.1          |
+| `@absolutejs/mcp`                         | `mcp`                         | done — 0.36.0          |
+| `@absolutejs/rate-limit`                  | `rate-limit`                  | done — 0.9.0           |
 | `@absolutejs/blob`                        | `blob`                        | todo                   |
 | `@absolutejs/rag`                         | `rag`                         | todo                   |
 | `@absolutejs/media`                       | `media`                       | todo                   |
