@@ -1,5 +1,17 @@
 # @absolutejs/health
 
+## Migrating to 0.7
+
+Run `bunx absolute doctor --health` or `bunx --package @absolutejs/doctor absolute-doctor --health` in the consuming project. Doctor reads supported source calls without running probes. Dynamic settings and names produced by factories still need runtime checks.
+
+- Give every initial check a unique nonblank name. Use `checker.register(replacement)` to deliberately replace an existing name. Register again to change its kind or timeout.
+- Choose liveness, readiness or both. Use integer timeouts of 1 through 2147483647 ms. Keep enabled endpoint paths absolute and distinct, including the description path.
+- Supply finite thresholds. For rising values warn below fail, and for falling values warn above fail. Set a positive freshness warning delay and a longer failure delay. Use finite nonnegative startup grace.
+- Invalid readings and malformed results fail even during startup grace. HTTP probes receive an abort signal at timeout. Custom checks can accept the optional signal and pass it to their own I/O. A timeout cannot interrupt synchronous work or force an uncooperative probe to stop.
+
+Probe messages, observed values, URLs and descriptions can reach clients. Keep secrets out of these fields and limit access to detailed endpoints.
+
+
 Liveness + readiness probes for the AbsoluteJS substrate. One Elysia
 plugin, two endpoints, a standard JSON envelope that load balancers
 and Kubernetes-style orchestrators understand out of the box.

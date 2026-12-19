@@ -1,3 +1,4 @@
+import {maxTimeout} from "./validation";
 import { defineManifest, toolFactory } from "@absolutejs/manifest";
 import { Type } from "typebox";
 import type {
@@ -64,6 +65,7 @@ export const manifest = defineManifest<
         description:
           "How long one check may take before it counts as failed, in milliseconds. Default is 2000. Checks can override it individually.",
         minimum: 1,
+        maximum: maxTimeout,
         title: "Check timeout (ms)",
       }),
     ),

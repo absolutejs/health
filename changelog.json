@@ -5,6 +5,35 @@
 		{
 			"changes": [
 				{
+					"kind": "added",
+					"summary": "Abort HTTP probes on timeout and expose a local Health provider to Doctor.",
+					"symbols": [
+						"httpCheck"
+					]
+				},
+				{
+					"kind": "breaking",
+					"migration": {
+						"instruction": "Use unique names or replace intentionally with register(). Check positive integer timeouts, ordered limits and distinct routes with absolute doctor --health. See the README for migration. Custom checks may accept an optional AbortSignal. Wrap functions that expect no arguments.",
+						"manual": true
+					},
+					"summary": "Reject invalid probe settings, duplicate initial names, conflicting paths and unreachable warnings. Fail malformed readings even during grace.",
+					"symbols": [
+						"createHealthChecker",
+						"HealthCheckDefinition",
+						"healthPlugin",
+						"withStartupGrace",
+						"thresholdCheck",
+						"freshnessCheck"
+					]
+				}
+			],
+			"date": "2026-12-19",
+			"version": "0.7.0"
+		},
+		{
+			"changes": [
+				{
 					"detail": "A check can carry a description: its title, what a failure means for users (degraded, partial or major outage), whether it belongs on a public status page or only reaches the team, a suggested group and the package that contributed it. `checker.describe()` lists them without running anything, and `healthPlugin` serves the list at `GET /readyz/describe` (`describePath` moves it, `describe: false` removes it). New helpers keep packages from reinventing grading: `withStartupGrace` passes a fresh process that cannot know yet, `thresholdCheck` grades a number against warn and fail limits, and `freshnessCheck` grades the age of the last success only when work was waiting, so quiet is never reported as broken.",
 					"kind": "added",
 					"summary": "Checks describe themselves for status pages, served at /readyz/describe, with grace, threshold and freshness helpers",

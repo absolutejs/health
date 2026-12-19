@@ -26,6 +26,8 @@
 // Types
 // =============================================================================
 
+import * as rules from './validation';
+import { requireValid } from './validation';
 export type HealthStatus = 'pass' | 'warn' | 'fail';
 
 export type HealthKind = 'liveness' | 'readiness' | 'both';
@@ -77,7 +79,7 @@ export type HealthCheckDefinition = {
 	/** Hard ceiling per check. Default 2000 ms. */
 	timeoutMs?: number;
 	/** The actual probe. May be sync or async. Throwing → status `'fail'`. */
-	check: () => CheckResult | Promise<CheckResult>;
+	check: (signal?: AbortSignal) => CheckResult | Promise<CheckResult>;
 	/** What it is and what a failure means; see `HealthDescription`. */
 	describe?: HealthDescription;
 };
@@ -149,7 +151,10 @@ const aggregate = (results: ReadonlyArray<HealthStatus>): HealthStatus => {
 	return worst;
 };
 
-const matchesKind = (check: HealthCheckDefinition, kind: HealthKind): boolean => {
+const matchesKind = (
+	check: HealthCheckDefinition,
+	kind: HealthKind
+): boolean => {
 	const checkKind = check.kind ?? 'both';
 	if (checkKind === 'both') return true;
 	if (kind === 'both') return true;
@@ -172,18 +177,22 @@ const runOne = async (
 	const started = now();
 	const timeout = check.timeoutMs ?? defaultTimeout;
 	let timer: ReturnType<typeof setTimeout> | undefined;
+	const controller = new AbortController();
 	const timeoutPromise = new Promise<CheckResult>((resolve) => {
 		timer = setTimeout(() => {
 			resolve({
 				message: `check timed out after ${timeout}ms`,
 				status: 'fail'
 			});
+			controller.abort();
 		}, timeout);
 	});
 	let result: CheckResult;
 	try {
-		const probe = Promise.resolve().then(() => check.check());
+		const probe = Promise.resolve().then(() => check.check(controller.signal));
 		result = await Promise.race([probe, timeoutPromise]);
+		if (!['pass', 'warn', 'fail'].includes(result?.status))
+			throw new TypeError('Invalid health status.');
 	} catch (error) {
 		result = {
 			message: error instanceof Error ? error.message : String(error),
@@ -201,10 +210,33 @@ const runOne = async (
 export const createHealthChecker = (
 	options: HealthCheckerOptions = {}
 ): HealthChecker => {
+	requireValid(rules.timeout(options.defaultTimeoutMs));
 	const defaultTimeout = options.defaultTimeoutMs ?? 2000;
 	const now = options.now ?? Date.now;
 	const checks = new Map<string, HealthCheckDefinition>();
-	for (const check of options.checks ?? []) checks.set(check.name, check);
+	const register = (check: HealthCheckDefinition) => {
+		requireValid(
+			rules.definition(
+				check?.name,
+				check?.kind,
+				check?.timeoutMs,
+				typeof check?.check === 'function'
+			)
+		);
+		checks.set(check.name, {
+			name: check.name,
+			check: check.check.bind(check),
+			kind: check.kind,
+			timeoutMs: check.timeoutMs,
+			describe: check.describe
+		});
+	};
+	if (options.checks !== undefined && !Array.isArray(options.checks))
+		throw new TypeError('Supply an array of checks.');
+	for (const check of options.checks ?? []) {
+		if (checks.has(check?.name)) throw new TypeError(rules.duplicate);
+		register(check);
+	}
 
 	return {
 		describe: () => ({
@@ -219,10 +251,9 @@ export const createHealthChecker = (
 			}))
 		}),
 		names: () => [...checks.keys()],
-		register: (check) => {
-			checks.set(check.name, check);
-		},
+		register,
 		run: async (kind = 'liveness') => {
+			requireValid(rules.kind(kind));
 			const at = now();
 			const selected = [...checks.values()].filter((c) => matchesKind(c, kind));
 			const results = await Promise.all(
@@ -230,7 +261,7 @@ export const createHealthChecker = (
 			);
 			const envelope: HealthEnvelope = {
 				at,
-				checks: {},
+				checks: Object.create(null),
 				status: aggregate(results.map((r) => r.result.status))
 			};
 			for (const { name, result } of results) envelope.checks[name] = result;
@@ -277,9 +308,7 @@ export const probeCheck = (
 export const metricsCheck = <M>(
 	name: string,
 	source: () => M | Promise<M>,
-	evaluate: (
-		snapshot: M
-	) => CheckResult | Promise<CheckResult>,
+	evaluate: (snapshot: M) => CheckResult | Promise<CheckResult>,
 	options: Omit<HealthCheckDefinition, 'name' | 'check'> = {}
 ): HealthCheckDefinition => ({
 	check: async () => {
@@ -308,8 +337,9 @@ export const httpCheck = (
 	if (options.timeoutMs !== undefined) checkOpts.timeoutMs = options.timeoutMs;
 	if (options.describe !== undefined) checkOpts.describe = options.describe;
 	return {
-		check: async () => {
-			const response = await f(url);
+		check: async (signal) => {
+			const response = await f(url, { signal });
+			void response.body?.cancel().catch(() => {});
 			if (response.ok) {
 				return {
 					observed: { status: response.status, url },
@@ -338,20 +368,27 @@ export const withStartupGrace = (
 	options: { graceMs: number; startedAt?: number; now?: () => number }
 ): HealthCheckDefinition => {
 	const now = options.now ?? Date.now;
-	const startedAt = options.startedAt ?? now();
+	const startedAt = options.startedAt === undefined ? now() : options.startedAt;
+	const graceMs = options.graceMs;
+	requireValid(rules.grace(graceMs, startedAt));
 
 	return {
 		...definition,
-		check: async () => {
-			const result = await definition.check();
+		check: async (signal) => {
+			const result = await definition.check(signal);
 			const age = now() - startedAt;
-			if (result.status === 'pass' || age >= options.graceMs) return result;
+			if (
+				!Number.isFinite(age) ||
+				!['warn', 'fail'].includes(result.status) ||
+				age >= graceMs
+			)
+				return result;
 
 			return {
-				message: `starting (${Math.round(age / 1000)}s of ${Math.round(options.graceMs / 1000)}s grace): ${result.message ?? result.status}`,
+				message: `starting (${Math.round(age / 1000)}s of ${Math.round(graceMs / 1000)}s grace): ${result.message ?? result.status}`,
 				observed: {
 					...result.observed,
-					graceRemainingMs: options.graceMs - age,
+					graceRemainingMs: graceMs - age,
 					wouldBe: result.status
 				},
 				status: 'pass'
@@ -380,32 +417,38 @@ export const thresholdCheck = (
 	read: () => number | Promise<number>,
 	limits: ThresholdOptions,
 	options: Omit<HealthCheckDefinition, 'name' | 'check'> = {}
-): HealthCheckDefinition => ({
-	check: async () => {
-		const value = await read();
-		const below = limits.direction === 'below';
-		const crossed = (limit: number | undefined) =>
-			limit !== undefined && (below ? value <= limit : value >= limit);
-		const status: HealthStatus = crossed(limits.fail)
-			? 'fail'
-			: crossed(limits.warn)
-				? 'warn'
-				: 'pass';
-		const unit = limits.unit === undefined ? '' : ` ${limits.unit}`;
-		const limit = status === 'fail' ? limits.fail : limits.warn;
+): HealthCheckDefinition => {
+	limits = { ...limits };
+	requireValid(rules.threshold(limits.warn, limits.fail, limits.direction));
+	return {
+		check: async () => {
+			const value = await read();
+			if (!Number.isFinite(value))
+				throw new TypeError('Expected a finite threshold reading.');
+			const below = limits.direction === 'below';
+			const crossed = (limit: number | undefined) =>
+				limit !== undefined && (below ? value <= limit : value >= limit);
+			const status: HealthStatus = crossed(limits.fail)
+				? 'fail'
+				: crossed(limits.warn)
+					? 'warn'
+					: 'pass';
+			const unit = limits.unit === undefined ? '' : ` ${limits.unit}`;
+			const limit = status === 'fail' ? limits.fail : limits.warn;
 
-		return {
-			message:
-				status === 'pass'
-					? `${value}${unit}`
-					: `${value}${unit}, ${below ? 'at or below' : 'at or above'} the ${status} limit of ${limit}`,
-			observed: { fail: limits.fail, value, warn: limits.warn },
-			status
-		};
-	},
-	name,
-	...options
-});
+			return {
+				message:
+					status === 'pass'
+						? `${value}${unit}`
+						: `${value}${unit}, ${below ? 'at or below' : 'at or above'} the ${status} limit of ${limit}`,
+				observed: { fail: limits.fail, value, warn: limits.warn },
+				status
+			};
+		},
+		name,
+		...options
+	};
+};
 
 export type FreshnessReading = {
 	/** When it last succeeded; `null` if never. */
@@ -427,6 +470,8 @@ export const freshnessCheck = (
 		now?: () => number;
 	} = {}
 ): HealthCheckDefinition => {
+	limits = { ...limits };
+	requireValid(rules.freshness(limits.warnAfterMs, limits.failAfterMs));
 	const { now = Date.now, ...rest } = options;
 
 	return {
@@ -434,6 +479,14 @@ export const freshnessCheck = (
 			const reading = await read();
 			const age =
 				reading.lastSuccessAt === null ? null : now() - reading.lastSuccessAt;
+			if (
+				typeof reading.expected !== 'boolean' ||
+				(age !== null &&
+					(!Number.isFinite(reading.lastSuccessAt) ||
+						!Number.isFinite(age) ||
+						age < 0))
+			)
+				throw new TypeError('Invalid freshness reading.');
 			const observed = {
 				ageMs: age,
 				expected: reading.expected,
@@ -493,6 +546,20 @@ export const healthPlugin = async <
 >(
 	options: HealthPluginOptions<LivenessPath, ReadinessPath>
 ) => {
+	requireValid(
+		rules.routes(
+			options.livenessPath,
+			options.readinessPath,
+			options.describe,
+			options.describePath
+		)
+	);
+	if (
+		typeof options.checker?.run !== 'function' ||
+		(options.describe !== false &&
+			typeof options.checker.describe !== 'function')
+	)
+		throw new TypeError('Provide a health checker.');
 	const { Elysia } = await import('elysia');
 	const handler = (kind: HealthKind) => async (): Promise<Response> => {
 		const envelope = await options.checker.run(kind);
