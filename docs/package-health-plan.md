@@ -137,7 +137,7 @@ never edited.
 | `@absolutejs/email`                       | `email`                       | done — 0.13.1          |
 | `@absolutejs/mcp`                         | `mcp`                         | done — 0.36.0          |
 | `@absolutejs/rate-limit`                  | `rate-limit`                  | done — 0.9.0           |
-| `@absolutejs/blob`                        | `blob`                        | todo                   |
+| `@absolutejs/blob`                        | `blob`                        | done — 0.9.0           |
 | `@absolutejs/rag`                         | `rag`                         | todo                   |
 | `@absolutejs/media`                       | `media`                       | todo                   |
 | `@absolutejs/meeting`                     | `meeting`                     | todo                   |
