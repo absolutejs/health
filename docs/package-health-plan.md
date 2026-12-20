@@ -142,9 +142,9 @@ never edited.
 | `@absolutejs/media`                       | `media`                       | done — 0.0.1-beta.28   |
 | `@absolutejs/meeting`                     | `meeting`                     | done — 0.0.1-beta.17   |
 | `@absolutejs/dispatch`                    | `dispatch`                    | done — 0.10.1          |
-| `@absolutejs/billing`                     | `billing`                     | todo                   |
-| `@absolutejs/metering`                    | `metering`                    | todo                   |
-| `@absolutejs/errors`                      | `errors`                      | todo                   |
+| `@absolutejs/billing`                     | `billing`                     | done — 0.23.0          |
+| `@absolutejs/metering`                    | `metering`                    | done — 0.9.0           |
+| `@absolutejs/errors`                      | `errors`                      | done — 0.12.5          |
 | `@absolutejs/logs`                        | `logs`                        | todo                   |
 | `@absolutejs/telemetry`                   | `telemetry`                   | todo                   |
 | `@absolutejs/observability`               | `observability`               | todo                   |
