@@ -121,8 +121,8 @@ row is confirmed against the code when its turn comes.
 
 | Status       | Packages | Means                                                                           |
 | ------------ | -------- | ------------------------------------------------------------------------------- |
-| `done`       | 20       | Published with checks                                                           |
-| `next`       | 68       | One of our apps uses it and it needs its own checks                             |
+| `done`       | 22       | Published with checks                                                           |
+| `next`       | 66       | One of our apps uses it and it needs its own checks                             |
 | `with X`     | 56       | An adapter of a package still to do: both are done together                     |
 | `check`      | 53       | An adapter of a finished package: confirm its failures are seen, and fix if not |
 | `later`      | 17       | Needs checks, but none of our apps uses it yet                                  |
@@ -163,8 +163,8 @@ never edited.
 | `@absolutejs/errors`                      | `errors`                      | done — 0.12.5                                     |
 | `@absolutejs/logs`                        | `logs`                        | done — 0.4.0                                      |
 | `@absolutejs/telemetry`                   | `telemetry`                   | done — 0.4.2                                      |
-| `@absolutejs/observability`               | `observability`               | next                                              |
-| `@absolutejs/metrics`                     | `metrics`                     | next                                              |
+| `@absolutejs/observability`               | `observability`               | done — 0.9.0                                      |
+| `@absolutejs/metrics`                     | `metrics`                     | done — 0.7.0                                      |
 | `@absolutejs/audit`                       | `audit`                       | next                                              |
 | `@absolutejs/secrets`                     | `secrets`                     | next                                              |
 | `@absolutejs/isolated-jsc`                | `isolated-jsc`                | next                                              |
