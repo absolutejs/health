@@ -146,7 +146,7 @@ never edited.
 | `@absolutejs/metering`                    | `metering`                    | done — 0.9.0           |
 | `@absolutejs/errors`                      | `errors`                      | done — 0.12.5          |
 | `@absolutejs/logs`                        | `logs`                        | done — 0.4.0           |
-| `@absolutejs/telemetry`                   | `telemetry`                   | todo                   |
+| `@absolutejs/telemetry`                   | `telemetry`                   | done — 0.4.2           |
 | `@absolutejs/observability`               | `observability`               | todo                   |
 | `@absolutejs/metrics`                     | `metrics`                     | todo                   |
 | `@absolutejs/audit`                       | `audit`                       | todo                   |
