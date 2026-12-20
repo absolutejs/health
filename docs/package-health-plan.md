@@ -121,10 +121,10 @@ row is confirmed against the code when its turn comes.
 
 | Status       | Packages | Means                                                                           |
 | ------------ | -------- | ------------------------------------------------------------------------------- |
-| `done`       | 22       | Published with checks                                                           |
-| `next`       | 66       | One of our apps uses it and it needs its own checks                             |
-| `with X`     | 56       | An adapter of a package still to do: both are done together                     |
-| `check`      | 53       | An adapter of a finished package: confirm its failures are seen, and fix if not |
+| `done`       | 24       | Published with checks                                                           |
+| `next`       | 64       | One of our apps uses it and it needs its own checks                             |
+| `with X`     | 53       | An adapter of a package still to do: both are done together                     |
+| `check`      | 56       | An adapter of a finished package: confirm its failures are seen, and fix if not |
 | `later`      | 17       | Needs checks, but none of our apps uses it yet                                  |
 | `app`        | 4        | Our own app, not a package: it only turns on the checks of what it installed    |
 | `not needed` | 49       | Nothing in it can break while a server runs                                     |
@@ -165,8 +165,8 @@ never edited.
 | `@absolutejs/telemetry`                   | `telemetry`                   | done — 0.4.2                                      |
 | `@absolutejs/observability`               | `observability`               | done — 0.9.0                                      |
 | `@absolutejs/metrics`                     | `metrics`                     | done — 0.7.0                                      |
-| `@absolutejs/audit`                       | `audit`                       | next                                              |
-| `@absolutejs/secrets`                     | `secrets`                     | next                                              |
+| `@absolutejs/audit`                       | `audit`                       | done — 0.3.0                                      |
+| `@absolutejs/secrets`                     | `secrets`                     | done — 0.12.0                                     |
 | `@absolutejs/isolated-jsc`                | `isolated-jsc`                | next                                              |
 | `@absolutejs/runtime`                     | `runtime`                     | next                                              |
 | `@absolutejs/compute`                     | `compute`                     | later                                             |
@@ -278,9 +278,9 @@ never edited.
 | `@absolutejs/agent-sandbox`                          | `agent-modules/sandbox`                            | later                                             |
 | `@absolutejs/agent-trust`                            | `agent-modules/trust`                              | later                                             |
 | `@absolutejs/public-agent-registry` (private)        | `agents`                                           | app                                               |
-| `@absolutejs/audit-elysia`                           | `audit-adapters/elysia`                            | with audit                                        |
-| `@absolutejs/audit-postgres`                         | `audit-adapters/postgres`                          | with audit                                        |
-| `@absolutejs/audit-s3`                               | `audit-adapters/s3`                                | with audit                                        |
+| `@absolutejs/audit-elysia`                           | `audit-adapters/elysia`                            | check                                             |
+| `@absolutejs/audit-postgres`                         | `audit-adapters/postgres`                          | check                                             |
+| `@absolutejs/audit-s3`                               | `audit-adapters/s3`                                | check                                             |
 | `@absolutejs/auth-twilio`                            | `auth-adapters/twilio`                             | check — likely seen by auth                       |
 | `@absolutejs/chat-matrix`                            | `chat-adapters/matrix`                             | with chat                                         |
 | `@absolutejs/chat-slack`                             | `chat-adapters/slack`                              | with chat                                         |
