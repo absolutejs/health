@@ -176,7 +176,7 @@ never edited.
 | `@absolutejs/commerce`                    | `commerce`                    | done — 0.40.1-beta.83                             |
 | `@absolutejs/wallet`                      | `wallet`                      | done — 0.13.0 (PR #5)                             |
 | `@absolutejs/onchain`                     | `onchain`                     | later                                             |
-| `@absolutejs/esign`                       | `esign`                       | next                                              |
+| `@absolutejs/esign`                       | `esign`                       | done — 0.0.4 (PR #4)                              |
 | `@absolutejs/calendar`                    | `calendar`                    | next                                              |
 | `@absolutejs/crm`                         | `crm`                         | next                                              |
 | `@absolutejs/support`                     | `support`                     | next                                              |
@@ -327,8 +327,8 @@ never edited.
 | `@absolutejs/engagement`                             | `engagement-adapters/core`                         | next                                              |
 | `@absolutejs/engagement-moltsets`                    | `engagement-adapters/moltsets`                     | with engagement                                   |
 | `@absolutejs/errors-postgres`                        | `errors-adapters/postgres`                         | check — likely seen by errors                     |
-| `@absolutejs/esign-docusign`                         | `esign-adapters/docusign`                          | with esign                                        |
-| `@absolutejs/esign-dropbox-sign`                     | `esign-adapters/dropbox-sign`                      | with esign                                        |
+| `@absolutejs/esign-docusign`                         | `esign-adapters/docusign`                          | done — 0.0.5 (PR #4)                              |
+| `@absolutejs/esign-dropbox-sign`                     | `esign-adapters/dropbox-sign`                      | done — 0.0.5 (PR #4)                              |
 | `@absolutejs/key-transparency-memory`                | `key-transparency-providers/memory`                | not needed — only calculates                      |
 | `@absolutejs/meeting-discord`                        | `meeting-adapters/discord`                         | check — likely seen by meeting                    |
 | `@absolutejs/meeting-recall`                         | `meeting-adapters/recall`                          | check — likely seen by meeting                    |
