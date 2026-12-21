@@ -190,7 +190,7 @@ never edited.
 | `@absolutejs/e2ee`                        | `e2ee`                        | done — 0.8.2 (PR #5)                              |
 | `@absolutejs/key-transparency`            | `key-transparency`            | done — 0.2.2                                      |
 | `@absolutejs/agent-exchange`              | `agent-exchange`              | done — 0.6.4 (providers, causes)                  |
-| `@absolutejs/agent`                       | `agent`                       | next                                              |
+| `@absolutejs/agent`                       | `agent`                       | done — 0.42.0 (+ composed checks)                 |
 | `@absolutejs/a2a`                         | `a2a`                         | done — 0.4.1                                      |
 | `@absolutejs/agents-mcp`                  | `agents-mcp`                  | later                                             |
 | `@absolutejs/webmcp`                      | `webmcp`                      | done — 0.3.4                                      |
@@ -233,7 +233,7 @@ never edited.
 | `@absolutejs/auth-expo`                   | `auth-expo`                   | not needed — runs in the browser or on the device |
 | `@absolutejs/management` (private)        | `management`                  | app                                               |
 | `@absolutejs/status` (private)            | `status`                      | app                                               |
-| `@absolutejs/agency`                      | `agency`                      | next                                              |
+| `@absolutejs/agency`                      | `agency`                      | done — 0.8.2 (revocation, timeout)                |
 | `@absolutejs/admin`                       | `admin`                       | not needed — only calculates                      |
 | `@absolutejs/reports`                     | `reports`                     | not needed — only calculates                      |
 | `@absolutejs/rules`                       | `rules`                       | next                                              |
