@@ -173,7 +173,7 @@ never edited.
 | `@absolutejs/autoscaler`                  | `autoscaler`                  | done — 0.3.0                                      |
 | `@absolutejs/chat`                        | `chat`                        | later                                             |
 | `@absolutejs/search`                      | `search`                      | done — 0.7.0                                      |
-| `@absolutejs/commerce`                    | `commerce`                    | next                                              |
+| `@absolutejs/commerce`                    | `commerce`                    | done — 0.40.1-beta.83                             |
 | `@absolutejs/wallet`                      | `wallet`                      | next                                              |
 | `@absolutejs/onchain`                     | `onchain`                     | later                                             |
 | `@absolutejs/esign`                       | `esign`                       | next                                              |
