@@ -168,9 +168,9 @@ never edited.
 | `@absolutejs/audit`                       | `audit`                       | done — 0.3.0                                      |
 | `@absolutejs/secrets`                     | `secrets`                     | done — 0.12.0                                     |
 | `@absolutejs/isolated-jsc`                | `isolated-jsc`                | done — 0.16.0                                     |
-| `@absolutejs/runtime`                     | `runtime`                     | next                                              |
+| `@absolutejs/runtime`                     | `runtime`                     | done — 0.8.0                                      |
 | `@absolutejs/compute`                     | `compute`                     | later                                             |
-| `@absolutejs/autoscaler`                  | `autoscaler`                  | next                                              |
+| `@absolutejs/autoscaler`                  | `autoscaler`                  | done — 0.3.0                                      |
 | `@absolutejs/chat`                        | `chat`                        | later                                             |
 | `@absolutejs/search`                      | `search`                      | next                                              |
 | `@absolutejs/commerce`                    | `commerce`                    | next                                              |
