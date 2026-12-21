@@ -196,7 +196,7 @@ never edited.
 | `@absolutejs/webmcp`                      | `webmcp`                      | done — 0.3.4                                      |
 | `@absolutejs/analytics`                   | `analytics`                   | not needed — pure computation                     |
 | `@absolutejs/product-analytics`           | `product-analytics`           | done — 0.6.7                                      |
-| `@absolutejs/beacon`                      | `beacon`                      | next                                              |
+| `@absolutejs/beacon`                      | `beacon`                      | not needed — browser only (beta.57 resends)       |
 | `@absolutejs/insights`                    | `insights`                    | done — 0.1.0-beta.6 (markActive retry)            |
 | `@absolutejs/replay`                      | `replay`                      | not needed — browser only (beacon ingests)        |
 | `@absolutejs/consent`                     | `consent`                     | done — 0.3.1 (download timeout)                   |
