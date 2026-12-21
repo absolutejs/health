@@ -150,7 +150,7 @@ never edited.
 | `@absolutejs/auth`                        | `auth`                        | done — 0.114.0                                    |
 | `@absolutejs/ai`                          | `ai`                          | done — 0.12.0                                     |
 | `@absolutejs/voice`                       | `voice`                       | done — 0.0.22-beta.693                            |
-| `@absolutejs/email`                       | `email`                       | done — 0.13.1                                     |
+| `@absolutejs/email`                       | `email`                       | done — 0.14.2 (lookup causes)                     |
 | `@absolutejs/mcp`                         | `mcp`                         | done — 0.36.0                                     |
 | `@absolutejs/rate-limit`                  | `rate-limit`                  | done — 0.9.0                                      |
 | `@absolutejs/blob`                        | `blob`                        | done — 0.9.0                                      |
@@ -180,7 +180,7 @@ never edited.
 | `@absolutejs/calendar`                    | `calendar`                    | done — 0.5.0 (PR #5)                              |
 | `@absolutejs/crm`                         | `crm`                         | done — 0.0.10-alpha.17 (PRs #4–#6)                |
 | `@absolutejs/support`                     | `support`                     | done — 0.2.0-beta.7 (PR #6)                       |
-| `@absolutejs/handoff`                     | `handoff`                     | done — 0.2.0 (PR #4)                              |
+| `@absolutejs/handoff`                     | `handoff`                     | done — 0.2.1 (refused login fails)                |
 | `@absolutejs/incidents`                   | `incidents`                   | done — 0.3.0 (PR #4)                              |
 | `@absolutejs/slo`                         | `slo`                         | not needed — only calculates                      |
 | `@absolutejs/reliability`                 | `reliability`                 | later                                             |
@@ -189,7 +189,7 @@ never edited.
 | `@absolutejs/secure-transfer`             | `secure-transfer`             | done — 0.3.3 (PR #4)                              |
 | `@absolutejs/e2ee`                        | `e2ee`                        | done — 0.8.2 (PR #5)                              |
 | `@absolutejs/key-transparency`            | `key-transparency`            | done — 0.2.2                                      |
-| `@absolutejs/agent-exchange`              | `agent-exchange`              | done — 0.6.1 (providers next)                     |
+| `@absolutejs/agent-exchange`              | `agent-exchange`              | done — 0.6.4 (providers, causes)                  |
 | `@absolutejs/agent`                       | `agent`                       | next                                              |
 | `@absolutejs/a2a`                         | `a2a`                         | done — 0.4.1                                      |
 | `@absolutejs/agents-mcp`                  | `agents-mcp`                  | later                                             |
@@ -246,28 +246,28 @@ never edited.
 
 | Package                                              | Directory                                          | Status                                            |
 | ---------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------- |
-| `@absolutejs/agent-exchange-a2a`                     | `agent-exchange-providers/a2a`                     | with agent-exchange                               |
-| `@absolutejs/agent-exchange-broker`                  | `agent-exchange-providers/broker`                  | with agent-exchange                               |
-| `@absolutejs/agent-exchange-browser`                 | `agent-exchange-providers/browser`                 | with agent-exchange                               |
-| `@absolutejs/browser-session`                        | `agent-exchange-providers/browser-session`         | next                                              |
-| `@absolutejs/agent-exchange-provider-conformance`    | `agent-exchange-providers/conformance`             | not needed — developer tool                       |
-| `@absolutejs/agent-exchange-destinations`            | `agent-exchange-providers/destinations`            | with agent-exchange                               |
-| `@absolutejs/agent-exchange-discovery`               | `agent-exchange-providers/discovery`               | with agent-exchange                               |
-| `@absolutejs/agent-exchange-google`                  | `agent-exchange-providers/google`                  | with agent-exchange                               |
-| `@absolutejs/agent-exchange-http-destination`        | `agent-exchange-providers/http-destination`        | with agent-exchange                               |
-| `@absolutejs/agent-exchange-local`                   | `agent-exchange-providers/local`                   | with agent-exchange                               |
-| `@absolutejs/agent-exchange-mandate-stores`          | `agent-exchange-providers/mandate-stores`          | with agent-exchange                               |
-| `@absolutejs/agent-exchange-mandate-webcrypto`       | `agent-exchange-providers/mandate-webcrypto`       | not needed — only calculates                      |
-| `@absolutejs/agent-exchange-microsoft`               | `agent-exchange-providers/microsoft`               | with agent-exchange                               |
-| `@absolutejs/agent-exchange-oauth`                   | `agent-exchange-providers/oauth`                   | with agent-exchange                               |
-| `@absolutejs/agent-exchange-oauth-stores`            | `agent-exchange-providers/oauth-stores`            | with agent-exchange                               |
-| `@absolutejs/agent-exchange-oauth-webcrypto`         | `agent-exchange-providers/oauth-webcrypto`         | not needed — only calculates                      |
-| `@absolutejs/agent-exchange-permissions`             | `agent-exchange-providers/permissions`             | with agent-exchange                               |
-| `@absolutejs/agent-exchange-postgres`                | `agent-exchange-providers/postgres`                | with agent-exchange                               |
-| `@absolutejs/agent-exchange-secure-messaging`        | `agent-exchange-providers/secure-messaging`        | with agent-exchange                               |
-| `@absolutejs/agent-exchange-secure-messaging-stores` | `agent-exchange-providers/secure-messaging-stores` | with agent-exchange                               |
-| `@absolutejs/agent-exchange-webauthn`                | `agent-exchange-providers/webauthn`                | with agent-exchange                               |
-| `@absolutejs/agent-exchange-email`                   | `agent-exchange-sources/email`                     | with agent-exchange                               |
+| `@absolutejs/agent-exchange-a2a`                     | `agent-exchange-providers/a2a`                     | done — 0.3.3 (status on errors)                   |
+| `@absolutejs/agent-exchange-broker`                  | `agent-exchange-providers/broker`                  | done — 0.4.0                                      |
+| `@absolutejs/agent-exchange-browser`                 | `agent-exchange-providers/browser`                 | covered — sink check                              |
+| `@absolutejs/browser-session`                        | `agent-exchange-providers/browser-session`         | done — 0.2.4 (own /health)                        |
+| `@absolutejs/agent-exchange-provider-conformance`    | `agent-exchange-providers/conformance`             | not needed — test kit                             |
+| `@absolutejs/agent-exchange-destinations`            | `agent-exchange-providers/destinations`            | covered — sink check                              |
+| `@absolutejs/agent-exchange-discovery`               | `agent-exchange-providers/discovery`               | not needed — no I/O                               |
+| `@absolutejs/agent-exchange-google`                  | `agent-exchange-providers/google`                  | not needed — config                               |
+| `@absolutejs/agent-exchange-http-destination`        | `agent-exchange-providers/http-destination`        | done — 0.3.2 (causes)                             |
+| `@absolutejs/agent-exchange-local`                   | `agent-exchange-providers/local`                   | done — 0.2.0 (relay)                              |
+| `@absolutejs/agent-exchange-mandate-stores`          | `agent-exchange-providers/mandate-stores`          | covered — mandates                                |
+| `@absolutejs/agent-exchange-mandate-webcrypto`       | `agent-exchange-providers/mandate-webcrypto`       | not needed — crypto                               |
+| `@absolutejs/agent-exchange-microsoft`               | `agent-exchange-providers/microsoft`               | not needed — config                               |
+| `@absolutejs/agent-exchange-oauth`                   | `agent-exchange-providers/oauth`                   | done — 0.4.0                                      |
+| `@absolutejs/agent-exchange-oauth-stores`            | `agent-exchange-providers/oauth-stores`            | covered — oauth check                             |
+| `@absolutejs/agent-exchange-oauth-webcrypto`         | `agent-exchange-providers/oauth-webcrypto`         | not needed — crypto                               |
+| `@absolutejs/agent-exchange-permissions`             | `agent-exchange-providers/permissions`             | done — 0.3.0                                      |
+| `@absolutejs/agent-exchange-postgres`                | `agent-exchange-providers/postgres`                | covered — store check                             |
+| `@absolutejs/agent-exchange-secure-messaging`        | `agent-exchange-providers/secure-messaging`        | covered — delivery                                |
+| `@absolutejs/agent-exchange-secure-messaging-stores` | `agent-exchange-providers/secure-messaging-stores` | covered — delivery                                |
+| `@absolutejs/agent-exchange-webauthn`                | `agent-exchange-providers/webauthn`                | covered — approval                                |
+| `@absolutejs/agent-exchange-email`                   | `agent-exchange-sources/email`                     | done — 0.7.0 (causes)                             |
 | `@absolutejs/agent-conformance`                      | `agent-modules/conformance`                        | not needed — developer tool                       |
 | `@absolutejs/agent-control`                          | `agent-modules/control`                            | later                                             |
 | `@absolutejs/agent-discovery`                        | `agent-modules/discovery`                          | later                                             |
