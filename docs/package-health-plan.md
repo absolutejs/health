@@ -167,7 +167,7 @@ never edited.
 | `@absolutejs/metrics`                     | `metrics`                     | done — 0.7.0                                      |
 | `@absolutejs/audit`                       | `audit`                       | done — 0.3.0                                      |
 | `@absolutejs/secrets`                     | `secrets`                     | done — 0.12.0                                     |
-| `@absolutejs/isolated-jsc`                | `isolated-jsc`                | next                                              |
+| `@absolutejs/isolated-jsc`                | `isolated-jsc`                | done — 0.16.0                                     |
 | `@absolutejs/runtime`                     | `runtime`                     | next                                              |
 | `@absolutejs/compute`                     | `compute`                     | later                                             |
 | `@absolutejs/autoscaler`                  | `autoscaler`                  | next                                              |
