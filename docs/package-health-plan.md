@@ -202,12 +202,12 @@ never edited.
 | `@absolutejs/consent`                     | `consent`                     | next                                              |
 | `@absolutejs/egress`                      | `egress`                      | next                                              |
 | `@absolutejs/http`                        | `http`                        | later                                             |
-| `@absolutejs/policy`                      | `policy`                      | next                                              |
+| `@absolutejs/policy`                      | `policy`                      | done — 0.5.2 (timeouts)                           |
 | `@absolutejs/vulnerabilities`             | `vulnerabilities`             | next                                              |
 | `@absolutejs/absolute`                    | `absolutejs`                  | next                                              |
 | `@absolutejs/router`                      | `router`                      | next                                              |
 | `@absolutejs/enrich`                      | `enrich`                      | next                                              |
-| `@absolutejs/execution`                   | `execution`                   | next                                              |
+| `@absolutejs/execution`                   | `execution`                   | done — 0.16.1 (leases, compensation)              |
 | `@absolutejs/job-sources`                 | `job-sources`                 | later                                             |
 | `@absolutejs/linked-providers`            | `linked-providers`            | next                                              |
 | `@absolutejs/marketplace`                 | `marketplace`                 | not needed — only calculates                      |
@@ -237,7 +237,7 @@ never edited.
 | `@absolutejs/admin`                       | `admin`                       | not needed — only calculates                      |
 | `@absolutejs/reports`                     | `reports`                     | not needed — only calculates                      |
 | `@absolutejs/rules`                       | `rules`                       | next                                              |
-| `@absolutejs/arazzo`                      | `arazzo`                      | next                                              |
+| `@absolutejs/arazzo`                      | `arazzo`                      | done — 0.1.7                                      |
 | `@absolutejs/discover`                    | `discover`                    | next                                              |
 | `@absolutejs/demo`                        | `demo`                        | not needed — developer tool                       |
 | `@absolutejs/blog`                        | `blog`                        | not needed — only calculates                      |
