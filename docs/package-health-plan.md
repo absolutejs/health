@@ -174,7 +174,7 @@ never edited.
 | `@absolutejs/chat`                        | `chat`                        | later                                             |
 | `@absolutejs/search`                      | `search`                      | done — 0.7.0                                      |
 | `@absolutejs/commerce`                    | `commerce`                    | done — 0.40.1-beta.83                             |
-| `@absolutejs/wallet`                      | `wallet`                      | next                                              |
+| `@absolutejs/wallet`                      | `wallet`                      | done — 0.13.0 (PR #5)                             |
 | `@absolutejs/onchain`                     | `onchain`                     | later                                             |
 | `@absolutejs/esign`                       | `esign`                       | next                                              |
 | `@absolutejs/calendar`                    | `calendar`                    | next                                              |
@@ -394,7 +394,7 @@ never edited.
 | `@absolutejs/vulnerabilities-report`                 | `vulnerabilities-modules/report`                   | not needed — only calculates                      |
 | `@absolutejs/vulnerabilities-witness`                | `vulnerabilities-modules/witness`                  | next                                              |
 | `@absolutejs/vulnerabilities-worker`                 | `vulnerabilities-modules/worker`                   | next                                              |
-| `@absolutejs/wallet-stripe`                          | `wallet-adapters/stripe`                           | with wallet                                       |
+| `@absolutejs/wallet-stripe`                          | `wallet-adapters/stripe`                           | done — 0.7.0 (PR #5)                              |
 
 ### Tier 3 — reviewed one by one (22)
 
