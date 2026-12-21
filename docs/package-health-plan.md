@@ -189,7 +189,7 @@ never edited.
 | `@absolutejs/secure-transfer`             | `secure-transfer`             | done — 0.3.3 (PR #4)                              |
 | `@absolutejs/e2ee`                        | `e2ee`                        | done — 0.8.2 (PR #5)                              |
 | `@absolutejs/key-transparency`            | `key-transparency`            | done — 0.2.2                                      |
-| `@absolutejs/agent-exchange`              | `agent-exchange`              | next                                              |
+| `@absolutejs/agent-exchange`              | `agent-exchange`              | done — 0.6.1 (providers next)                     |
 | `@absolutejs/agent`                       | `agent`                       | next                                              |
 | `@absolutejs/a2a`                         | `a2a`                         | done — 0.4.1                                      |
 | `@absolutejs/agents-mcp`                  | `agents-mcp`                  | later                                             |
