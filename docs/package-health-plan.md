@@ -188,10 +188,10 @@ never edited.
 | `@absolutejs/secure-messaging-federation` | `secure-messaging-federation` | done — 0.1.2 (PR #4)                              |
 | `@absolutejs/secure-transfer`             | `secure-transfer`             | done — 0.3.3 (PR #4)                              |
 | `@absolutejs/e2ee`                        | `e2ee`                        | done — 0.8.2 (PR #5)                              |
-| `@absolutejs/key-transparency`            | `key-transparency`            | next                                              |
+| `@absolutejs/key-transparency`            | `key-transparency`            | done — 0.2.2                                      |
 | `@absolutejs/agent-exchange`              | `agent-exchange`              | next                                              |
 | `@absolutejs/agent`                       | `agent`                       | next                                              |
-| `@absolutejs/a2a`                         | `a2a`                         | next                                              |
+| `@absolutejs/a2a`                         | `a2a`                         | done — 0.4.1                                      |
 | `@absolutejs/agents-mcp`                  | `agents-mcp`                  | later                                             |
 | `@absolutejs/webmcp`                      | `webmcp`                      | next                                              |
 | `@absolutejs/analytics`                   | `analytics`                   | next                                              |
@@ -329,7 +329,7 @@ never edited.
 | `@absolutejs/errors-postgres`                        | `errors-adapters/postgres`                         | check — likely seen by errors                     |
 | `@absolutejs/esign-docusign`                         | `esign-adapters/docusign`                          | done — 0.0.6 (PRs #4, #5)                         |
 | `@absolutejs/esign-dropbox-sign`                     | `esign-adapters/dropbox-sign`                      | done — 0.0.6 (PRs #4, #5)                         |
-| `@absolutejs/key-transparency-memory`                | `key-transparency-providers/memory`                | not needed — only calculates                      |
+| `@absolutejs/key-transparency-memory`                | `key-transparency-providers/memory`                | covered — recorded through the client             |
 | `@absolutejs/meeting-discord`                        | `meeting-adapters/discord`                         | check — likely seen by meeting                    |
 | `@absolutejs/meeting-recall`                         | `meeting-adapters/recall`                          | check — likely seen by meeting                    |
 | `@absolutejs/onchain-base`                           | `onchain-adapters/base`                            | with onchain                                      |
