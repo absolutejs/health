@@ -180,7 +180,7 @@ never edited.
 | `@absolutejs/calendar`                    | `calendar`                    | done — 0.5.0 (PR #5)                              |
 | `@absolutejs/crm`                         | `crm`                         | done — 0.0.10-alpha.17 (PRs #4–#6)                |
 | `@absolutejs/support`                     | `support`                     | done — 0.2.0-beta.7 (PR #6)                       |
-| `@absolutejs/handoff`                     | `handoff`                     | next                                              |
+| `@absolutejs/handoff`                     | `handoff`                     | done — 0.2.0 (PR #4)                              |
 | `@absolutejs/incidents`                   | `incidents`                   | next                                              |
 | `@absolutejs/slo`                         | `slo`                         | not needed — only calculates                      |
 | `@absolutejs/reliability`                 | `reliability`                 | later                                             |
