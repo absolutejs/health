@@ -193,7 +193,7 @@ never edited.
 | `@absolutejs/agent`                       | `agent`                       | next                                              |
 | `@absolutejs/a2a`                         | `a2a`                         | done — 0.4.1                                      |
 | `@absolutejs/agents-mcp`                  | `agents-mcp`                  | later                                             |
-| `@absolutejs/webmcp`                      | `webmcp`                      | next                                              |
+| `@absolutejs/webmcp`                      | `webmcp`                      | done — 0.3.4                                      |
 | `@absolutejs/analytics`                   | `analytics`                   | next                                              |
 | `@absolutejs/product-analytics`           | `product-analytics`           | next                                              |
 | `@absolutejs/beacon`                      | `beacon`                      | next                                              |
