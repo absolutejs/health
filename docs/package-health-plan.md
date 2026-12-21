@@ -185,9 +185,9 @@ never edited.
 | `@absolutejs/slo`                         | `slo`                         | not needed — only calculates                      |
 | `@absolutejs/reliability`                 | `reliability`                 | later                                             |
 | `@absolutejs/secure-messaging`            | `secure-messaging`            | done — 0.7.0 (PR #5)                              |
-| `@absolutejs/secure-messaging-federation` | `secure-messaging-federation` | next                                              |
-| `@absolutejs/secure-transfer`             | `secure-transfer`             | next                                              |
-| `@absolutejs/e2ee`                        | `e2ee`                        | next                                              |
+| `@absolutejs/secure-messaging-federation` | `secure-messaging-federation` | done — 0.1.2 (PR #4)                              |
+| `@absolutejs/secure-transfer`             | `secure-transfer`             | done — 0.3.3 (PR #4)                              |
+| `@absolutejs/e2ee`                        | `e2ee`                        | done — 0.8.2 (PR #5)                              |
 | `@absolutejs/key-transparency`            | `key-transparency`            | next                                              |
 | `@absolutejs/agent-exchange`              | `agent-exchange`              | next                                              |
 | `@absolutejs/agent`                       | `agent`                       | next                                              |
@@ -321,7 +321,7 @@ never edited.
 | `@absolutejs/dispatch-twilio`                        | `dispatch-adapters/twilio`                         | check — likely seen by dispatch                   |
 | `@absolutejs/dispatch-vonage`                        | `dispatch-adapters/vonage`                         | check — likely seen by dispatch                   |
 | `@absolutejs/dispatch-whatsapp-cloud`                | `dispatch-adapters/whatsapp-cloud`                 | check — likely seen by dispatch                   |
-| `@absolutejs/e2ee-mls`                               | `e2ee-providers/mls`                               | with e2ee                                         |
+| `@absolutejs/e2ee-mls`                               | `e2ee-providers/mls`                               | covered — calls recorded by secure-messaging      |
 | `@absolutejs/e2ee-webcrypto`                         | `e2ee-providers/webcrypto`                         | not needed — only calculates                      |
 | `@absolutejs/engagement-apollo`                      | `engagement-adapters/apollo`                       | with engagement                                   |
 | `@absolutejs/engagement`                             | `engagement-adapters/core`                         | next                                              |
@@ -343,12 +343,12 @@ never edited.
 | `@absolutejs/secure-messaging-store-conformance`     | `secure-messaging-adapters/conformance`            | not needed — developer tool                       |
 | `@absolutejs/secure-messaging-postgres`              | `secure-messaging-adapters/postgres`               | covered — recorded through the client             |
 | `@absolutejs/secure-messaging-redis`                 | `secure-messaging-adapters/redis`                  | covered — recorded through the client             |
-| `@absolutejs/secure-messaging-federation-delivery`   | `secure-messaging-federation-adapters/delivery`    | with secure-messaging-federation                  |
-| `@absolutejs/secure-messaging-federation-https`      | `secure-messaging-federation-adapters/https`       | with secure-messaging-federation                  |
-| `@absolutejs/secure-messaging-federation-mimi`       | `secure-messaging-federation-adapters/mimi`        | with secure-messaging-federation                  |
+| `@absolutejs/secure-messaging-federation-delivery`   | `secure-messaging-federation-adapters/delivery`    | done — 0.0.3 (PR #4), records the transport       |
+| `@absolutejs/secure-messaging-federation-https`      | `secure-messaging-federation-adapters/https`       | covered — recorded through the delivery bridge    |
+| `@absolutejs/secure-messaging-federation-mimi`       | `secure-messaging-federation-adapters/mimi`        | not needed — only builds profiles                 |
 | `@absolutejs/secure-messaging-federation-webcrypto`  | `secure-messaging-federation-adapters/webcrypto`   | not needed — only calculates                      |
-| `@absolutejs/secure-transfer-local`                  | `secure-transfer-adapters/local`                   | with secure-transfer                              |
-| `@absolutejs/secure-transfer-s3`                     | `secure-transfer-adapters/s3`                      | with secure-transfer                              |
+| `@absolutejs/secure-transfer-local`                  | `secure-transfer-adapters/local`                   | covered — recorded through the client             |
+| `@absolutejs/secure-transfer-s3`                     | `secure-transfer-adapters/s3`                      | covered — recorded through the client             |
 | `@absolutejs/secure-transfer-webcrypto`              | `secure-transfer-providers/webcrypto`              | not needed — only calculates                      |
 | `@absolutejs/stock-images-pexels`                    | `stock-images-providers/pexels`                    | with stock-images                                 |
 | `@absolutejs/stock-images-unsplash`                  | `stock-images-providers/unsplash`                  | with stock-images                                 |
