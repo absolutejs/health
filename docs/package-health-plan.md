@@ -181,10 +181,10 @@ never edited.
 | `@absolutejs/crm`                         | `crm`                         | done — 0.0.10-alpha.17 (PRs #4–#6)                |
 | `@absolutejs/support`                     | `support`                     | done — 0.2.0-beta.7 (PR #6)                       |
 | `@absolutejs/handoff`                     | `handoff`                     | done — 0.2.0 (PR #4)                              |
-| `@absolutejs/incidents`                   | `incidents`                   | next                                              |
+| `@absolutejs/incidents`                   | `incidents`                   | done — 0.3.0 (PR #4)                              |
 | `@absolutejs/slo`                         | `slo`                         | not needed — only calculates                      |
 | `@absolutejs/reliability`                 | `reliability`                 | later                                             |
-| `@absolutejs/secure-messaging`            | `secure-messaging`            | next                                              |
+| `@absolutejs/secure-messaging`            | `secure-messaging`            | done — 0.7.0 (PR #5)                              |
 | `@absolutejs/secure-messaging-federation` | `secure-messaging-federation` | next                                              |
 | `@absolutejs/secure-transfer`             | `secure-transfer`             | next                                              |
 | `@absolutejs/e2ee`                        | `e2ee`                        | next                                              |
@@ -341,8 +341,8 @@ never edited.
 | `@absolutejs/renown-core` (private)                  | `renown/core`                                      | not needed — only calculates                      |
 | `@absolutejs/renown-web` (private)                   | `renown/web`                                       | app                                               |
 | `@absolutejs/secure-messaging-store-conformance`     | `secure-messaging-adapters/conformance`            | not needed — developer tool                       |
-| `@absolutejs/secure-messaging-postgres`              | `secure-messaging-adapters/postgres`               | with secure-messaging                             |
-| `@absolutejs/secure-messaging-redis`                 | `secure-messaging-adapters/redis`                  | with secure-messaging                             |
+| `@absolutejs/secure-messaging-postgres`              | `secure-messaging-adapters/postgres`               | covered — recorded through the client             |
+| `@absolutejs/secure-messaging-redis`                 | `secure-messaging-adapters/redis`                  | covered — recorded through the client             |
 | `@absolutejs/secure-messaging-federation-delivery`   | `secure-messaging-federation-adapters/delivery`    | with secure-messaging-federation                  |
 | `@absolutejs/secure-messaging-federation-https`      | `secure-messaging-federation-adapters/https`       | with secure-messaging-federation                  |
 | `@absolutejs/secure-messaging-federation-mimi`       | `secure-messaging-federation-adapters/mimi`        | with secure-messaging-federation                  |
