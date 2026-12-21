@@ -178,8 +178,8 @@ never edited.
 | `@absolutejs/onchain`                     | `onchain`                     | later                                             |
 | `@absolutejs/esign`                       | `esign`                       | done — 0.0.5 (PRs #4, #5)                         |
 | `@absolutejs/calendar`                    | `calendar`                    | done — 0.5.0 (PR #5)                              |
-| `@absolutejs/crm`                         | `crm`                         | done — 0.0.10-alpha.15 (PR #4)                    |
-| `@absolutejs/support`                     | `support`                     | next                                              |
+| `@absolutejs/crm`                         | `crm`                         | done — 0.0.10-alpha.17 (PRs #4–#6)                |
+| `@absolutejs/support`                     | `support`                     | done — 0.2.0-beta.7 (PR #6)                       |
 | `@absolutejs/handoff`                     | `handoff`                     | next                                              |
 | `@absolutejs/incidents`                   | `incidents`                   | next                                              |
 | `@absolutejs/slo`                         | `slo`                         | not needed — only calculates                      |
