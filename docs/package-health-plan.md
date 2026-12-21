@@ -194,12 +194,12 @@ never edited.
 | `@absolutejs/a2a`                         | `a2a`                         | done — 0.4.1                                      |
 | `@absolutejs/agents-mcp`                  | `agents-mcp`                  | later                                             |
 | `@absolutejs/webmcp`                      | `webmcp`                      | done — 0.3.4                                      |
-| `@absolutejs/analytics`                   | `analytics`                   | next                                              |
-| `@absolutejs/product-analytics`           | `product-analytics`           | next                                              |
+| `@absolutejs/analytics`                   | `analytics`                   | not needed — pure computation                     |
+| `@absolutejs/product-analytics`           | `product-analytics`           | done — 0.6.7                                      |
 | `@absolutejs/beacon`                      | `beacon`                      | next                                              |
-| `@absolutejs/insights`                    | `insights`                    | next                                              |
-| `@absolutejs/replay`                      | `replay`                      | next                                              |
-| `@absolutejs/consent`                     | `consent`                     | next                                              |
+| `@absolutejs/insights`                    | `insights`                    | done — 0.1.0-beta.6 (markActive retry)            |
+| `@absolutejs/replay`                      | `replay`                      | not needed — browser only (beacon ingests)        |
+| `@absolutejs/consent`                     | `consent`                     | done — 0.3.1 (download timeout)                   |
 | `@absolutejs/egress`                      | `egress`                      | next                                              |
 | `@absolutejs/http`                        | `http`                        | later                                             |
 | `@absolutejs/policy`                      | `policy`                      | done — 0.5.2 (timeouts)                           |
