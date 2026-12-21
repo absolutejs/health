@@ -178,7 +178,7 @@ never edited.
 | `@absolutejs/onchain`                     | `onchain`                     | later                                             |
 | `@absolutejs/esign`                       | `esign`                       | done — 0.0.5 (PRs #4, #5)                         |
 | `@absolutejs/calendar`                    | `calendar`                    | done — 0.5.0 (PR #5)                              |
-| `@absolutejs/crm`                         | `crm`                         | next                                              |
+| `@absolutejs/crm`                         | `crm`                         | done — 0.0.10-alpha.15 (PR #4)                    |
 | `@absolutejs/support`                     | `support`                     | next                                              |
 | `@absolutejs/handoff`                     | `handoff`                     | next                                              |
 | `@absolutejs/incidents`                   | `incidents`                   | next                                              |
