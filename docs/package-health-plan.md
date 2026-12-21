@@ -273,8 +273,8 @@ never edited.
 | `@absolutejs/agent-discovery`                        | `agent-modules/discovery`                          | later                                             |
 | `@absolutejs/agent-inbox`                            | `agent-modules/inbox`                              | later                                             |
 | `@absolutejs/agent-memory`                           | `agent-modules/memory`                             | later                                             |
-| `@absolutejs/agent-reputation`                       | `agent-modules/reputation`                         | next                                              |
-| `@absolutejs/agent-runtime`                          | `agent-modules/runtime`                            | next                                              |
+| `@absolutejs/agent-reputation`                       | `agent-modules/reputation`                         | done — 0.4.2                                      |
+| `@absolutejs/agent-runtime`                          | `agent-modules/runtime`                            | done — 0.3.1 (lease renewal, backlog)             |
 | `@absolutejs/agent-sandbox`                          | `agent-modules/sandbox`                            | later                                             |
 | `@absolutejs/agent-trust`                            | `agent-modules/trust`                              | later                                             |
 | `@absolutejs/public-agent-registry` (private)        | `agents`                                           | app                                               |
