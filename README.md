@@ -169,3 +169,11 @@ process is responsive."
 
 BSL-1.1 with named carveout against hosted uptime / synthetic-
 monitoring services. Change date: 2030-05-31 (Apache 2.0).
+
+## Health
+
+This package runs the checks; it has none of its own. A check that throws,
+returns an invalid status, or runs past its timeout (`timeoutMs`, default 2
+seconds) becomes a `fail` result with a message, so a broken check can't hang
+`/readyz` or pass by accident. Packages with something to watch export their
+checks from `@absolutejs/<package>/health`.
